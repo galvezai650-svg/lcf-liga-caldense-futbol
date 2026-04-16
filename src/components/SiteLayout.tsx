@@ -113,7 +113,7 @@ export default function SiteLayout({ children, showNavigation = true }: SiteLayo
           <div className="container mx-auto flex items-center justify-between px-4 py-3">
             <Link href="/" className="flex items-center gap-3">
               <img
-                src="https://image2url.com/r2/default/images/1772308448713-bc826408-825f-4bdc-a154-6795cad265de.png"
+                src="/images/logo_lcf.png"
                 alt="LCF Logo"
                 className="w-12 h-12 rounded-lg object-contain"
               />
@@ -240,7 +240,7 @@ export default function SiteLayout({ children, showNavigation = true }: SiteLayo
             <div className="flex flex-col items-center lg:items-start">
               <div className="flex items-center gap-3">
                 <img 
-                  src="https://image2url.com/r2/default/images/1772308448713-bc826408-825f-4bdc-a154-6795cad265de.png" 
+                  src="/images/logo_lcf.png" 
                   alt="LCF Logo" 
                   className="w-10 h-10 rounded-lg object-contain"
                 />
