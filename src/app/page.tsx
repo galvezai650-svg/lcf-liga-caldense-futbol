@@ -547,15 +547,6 @@ export default function HomePage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {news.slice(0, 3).map((item) => (
                       <Card key={item.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white text-gray-800">
-                        {item.image && (
-                          <div className="relative h-40 overflow-hidden">
-                            <img 
-                              src={item.image} 
-                              alt={item.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            />
-                          </div>
-                        )}
                         <CardContent className="p-5">
                           <div className="flex gap-2 mb-3">
                             {item.featured && (
@@ -577,6 +568,15 @@ export default function HomePage() {
                             </p>
                           )}
                         </CardContent>
+                        {item.image && (
+                          <div className="relative h-40 overflow-hidden">
+                            <img 
+                              src={item.image} 
+                              alt={item.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          </div>
+                        )}
                       </Card>
                     ))}
                   </div>
