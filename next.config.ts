@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
     "preview-chat-86bdedab-b153-487f-8ca9-4969afeb6dcf.space.z.ai",
     ".space.z.ai",
   ],
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "image2url.com",
+        pathname: "/r2/default/images/**",
+      },
+    ],
+  },
 };
 
 export default nextConfig;
