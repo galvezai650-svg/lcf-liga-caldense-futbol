@@ -638,33 +638,10 @@ export default function HomePage() {
                               </div>
                             </div>
                             
-                            {/* Title and Description */}
+                            {/* Title */}
                             <h3 className="text-xl font-bold mb-3 text-gray-800 group-hover:text-green-700 transition-colors">
                               {event.title}
                             </h3>
-                            <p className="text-gray-600 text-sm leading-relaxed line-clamp-2 mb-4">
-                              {event.description}
-                            </p>
-                            
-                            {/* Date and Location */}
-                            <div className="space-y-2 pt-4 border-t border-gray-100">
-                              {event.date && (
-                                <div className="flex items-center text-gray-600 text-sm">
-                                  <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${gradientClass} bg-opacity-10 flex items-center justify-center mr-3`}>
-                                    <Clock className="h-4 w-4 text-green-600" />
-                                  </div>
-                                  <span>{formatDateTime(event.date)}</span>
-                                </div>
-                              )}
-                              {event.location && (
-                                <div className="flex items-center text-gray-600 text-sm">
-                                  <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${gradientClass} bg-opacity-10 flex items-center justify-center mr-3`}>
-                                    <MapPin className="h-4 w-4 text-green-600" />
-                                  </div>
-                                  <span>{event.location}</span>
-                                </div>
-                              )}
-                            </div>
                           </div>
                           
                           {/* Event Image - Bottom */}
