@@ -33,7 +33,6 @@ interface NewsItem {
 function CardSkeleton() {
   return (
     <div className="bg-white rounded-2xl overflow-hidden shadow-lg animate-pulse">
-      <div className="h-48 bg-gray-200"></div>
       <div className="p-5">
         <div className="h-4 bg-gray-200 rounded w-20 mb-3"></div>
         <div className="h-6 bg-gray-200 rounded w-3/4 mb-2"></div>
@@ -41,6 +40,7 @@ function CardSkeleton() {
         <div className="h-4 bg-gray-200 rounded w-2/3 mb-4"></div>
         <div className="h-3 bg-gray-200 rounded w-24"></div>
       </div>
+      <div className="h-40 bg-gray-200"></div>
     </div>
   );
 }
@@ -134,21 +134,14 @@ export default function NoticiasPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {visibleNews.filter(n => n.featured).map((item) => (
                       <Card key={item.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white text-gray-800">
-                        {item.image && (
-                          <div className="relative h-56 overflow-hidden">
-                            <img
-                              src={item.image}
-                              alt={item.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            />
-                            <div className="absolute top-4 left-4">
+                        <CardContent className="p-6">
+                          <div className="flex items-center gap-2 mb-3">
+                            {item.featured && (
                               <Badge className="bg-yellow-500 text-white text-xs shadow-lg">
                                 Destacado
                               </Badge>
-                            </div>
+                            )}
                           </div>
-                        )}
-                        <CardContent className="p-6">
                           <h3 className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-green-700 transition-colors">
                             {item.title}
                           </h3>
@@ -170,6 +163,15 @@ export default function NoticiasPage() {
                             )}
                           </div>
                         </CardContent>
+                        {item.image && (
+                          <div className="relative h-56 overflow-hidden">
+                            <img
+                              src={item.image}
+                              alt={item.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          </div>
+                        )}
                       </Card>
                     ))}
                   </div>
@@ -180,23 +182,9 @@ export default function NoticiasPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {visibleNews.map((item) => (
                   <Card key={item.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white text-gray-800">
-                    {item.image && (
-                      <div className="relative h-40 overflow-hidden">
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        {item.featured && (
-                          <div className="absolute top-3 left-3">
-                            <Badge className="bg-yellow-500 text-white text-xs">Destacado</Badge>
-                          </div>
-                        )}
-                      </div>
-                    )}
                     <CardContent className="p-5">
                       <div className="flex gap-2 mb-3">
-                        {item.featured && !item.image && (
+                        {item.featured && (
                           <Badge className="bg-yellow-500 text-white text-xs">Destacado</Badge>
                         )}
                       </div>
@@ -221,6 +209,15 @@ export default function NoticiasPage() {
                         )}
                       </div>
                     </CardContent>
+                    {item.image && (
+                      <div className="relative h-40 overflow-hidden">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                    )}
                   </Card>
                 ))}
               </div>
