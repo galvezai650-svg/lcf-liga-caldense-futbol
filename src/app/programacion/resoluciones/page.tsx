@@ -162,8 +162,6 @@ export default function ResolucionesPage() {
           <div className="flex items-center gap-2 text-green-200 text-sm mb-3">
             <Link href="/" className="hover:text-white">Inicio</Link>
             <ChevronRight className="h-4 w-4" />
-            <Link href="/programacion" className="hover:text-white">Programación</Link>
-            <ChevronRight className="h-4 w-4" />
             <span className="text-white">Resoluciones</span>
           </div>
           <div className="text-center">
