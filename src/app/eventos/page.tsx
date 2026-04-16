@@ -209,9 +209,9 @@ export default function EventosPage() {
                   {/* Decorative top bar */}
                   <div className={`h-2 bg-gradient-to-r ${gradientClass}`}></div>
                   
-                  <CardContent className="p-6 flex-grow">
+                  <CardContent className="p-6 flex-grow flex items-center justify-center">
                     {/* Content */}
-                    <h3 className="text-xl font-bold mb-3 text-gray-800 group-hover:text-green-700 transition-colors">
+                    <h3 className="text-xl font-bold text-center text-gray-800 group-hover:text-green-700 transition-colors">
                       {event.title}
                     </h3>
                   </CardContent>

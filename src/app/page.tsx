@@ -624,10 +624,10 @@ export default function HomePage() {
                           key={event.id} 
                           className="group relative bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 flex flex-col h-full"
                         >
-                          {/* Content - Text First */}
-                          <div className="p-6 flex-grow">
+                          {/* Content - Text Centered */}
+                          <div className="p-6 flex-grow flex items-center justify-center">
                             {/* Title */}
-                            <h3 className="text-xl font-bold mb-3 text-gray-800 group-hover:text-green-700 transition-colors">
+                            <h3 className="text-xl font-bold text-center text-gray-800 group-hover:text-green-700 transition-colors">
                               {event.title}
                             </h3>
                           </div>
