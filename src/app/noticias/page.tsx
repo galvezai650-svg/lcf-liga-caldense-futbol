@@ -133,7 +133,7 @@ export default function NoticiasPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {visibleNews.filter(n => n.featured).map((item) => (
-                      <Card key={item.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white text-gray-800">
+                      <Card key={item.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white text-gray-800 py-0 gap-0">
                         <CardContent className="p-6">
                           <div className="flex items-center gap-2 mb-3">
                             {item.featured && (
@@ -181,7 +181,7 @@ export default function NoticiasPage() {
               {/* All News Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {visibleNews.map((item) => (
-                  <Card key={item.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white text-gray-800">
+                  <Card key={item.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white text-gray-800 py-0 gap-0">
                     <CardContent className="p-5">
                       <div className="flex gap-2 mb-3">
                         {item.featured && (
