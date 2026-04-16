@@ -6,117 +6,86 @@ import {
   Trophy,
   Calendar,
   FileText,
-  Users,
   ArrowRight,
   ChevronRight,
   Home,
+  Newspaper,
+  User,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import SiteLayout from "@/components/SiteLayout";
 
-interface InfoCard {
+interface NewsItem {
   id: string;
   title: string;
-  description: string | null;
+  content: string | null;
+  summary: string | null;
   image: string | null;
-  icon: string | null;
-  link: string | null;
-  linkText: string | null;
-  color: string | null;
-  createdAt?: string;
+  author: string | null;
+  published: boolean;
+  featured: boolean;
+  publishedAt: string | null;
 }
 
 // Skeleton component for loading state
 function CardSkeleton() {
   return (
-    <div className="group relative bg-white rounded-2xl overflow-hidden shadow-xl">
-      {/* Image skeleton */}
-      <div className="h-48 bg-gray-200 animate-pulse"></div>
-      
-      {/* Decorative top bar skeleton */}
-      <div className="h-2 bg-gray-200 animate-pulse"></div>
-      
-      <div className="p-6">
-        {/* Title skeleton */}
-        <div className="h-6 bg-gray-200 rounded animate-pulse mb-2 w-3/4"></div>
-        
-        {/* Date skeleton */}
-        <div className="mt-4 h-4 bg-gray-200 rounded animate-pulse w-1/3"></div>
+    <div className="bg-white rounded-2xl overflow-hidden shadow-lg animate-pulse">
+      <div className="h-48 bg-gray-200"></div>
+      <div className="p-5">
+        <div className="h-4 bg-gray-200 rounded w-20 mb-3"></div>
+        <div className="h-6 bg-gray-200 rounded w-3/4 mb-2"></div>
+        <div className="h-4 bg-gray-200 rounded w-full mb-1"></div>
+        <div className="h-4 bg-gray-200 rounded w-2/3 mb-4"></div>
+        <div className="h-3 bg-gray-200 rounded w-24"></div>
       </div>
     </div>
   );
 }
 
 export default function NoticiasPage() {
-  const [infoCards, setInfoCards] = useState<InfoCard[]>([]);
+  const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [visibleCount, setVisibleCount] = useState(6);
+  const [visibleCount, setVisibleCount] = useState(9);
   const ITEMS_PER_PAGE = 6;
 
   useEffect(() => {
-    const fetchInfoCards = async () => {
+    const fetchNews = async () => {
       try {
-        const res = await fetch('/api/public/infocards');
+        const res = await fetch('/api/public/news');
         const data = await res.json();
-        setInfoCards(data);
+        setNews(data);
       } catch (error) {
-        console.error('Error fetching info cards:', error);
+        console.error('Error fetching news:', error);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchInfoCards();
+    fetchNews();
   }, []);
 
-  // Format date
-  const formatDate = (dateString: string | null | undefined) => {
+  const formatDate = (dateString: string | null) => {
     if (!dateString) return null;
-    return new Date(dateString).toLocaleDateString('es-ES', {
+    return new Date(dateString).toLocaleDateString('es-CO', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
     });
   };
 
-  // Get icon component based on icon name
-  const getIconComponent = (iconName: string | null) => {
-    switch (iconName) {
-      case 'trophy':
-        return Trophy;
-      case 'calendar':
-        return Calendar;
-      case 'file-text':
-        return FileText;
-      case 'users':
-        return Users;
-      default:
-        return Trophy;
-    }
-  };
-
-  // Get gradient class based on index
-  const getGradientClass = (index: number) => {
-    const gradients = [
-      'from-green-400 to-green-600',
-      'from-amber-400 to-amber-600',
-      'from-blue-400 to-blue-600',
-      'from-rose-400 to-rose-600',
-      'from-purple-400 to-purple-600',
-      'from-teal-400 to-teal-600',
-    ];
-    return gradients[index % gradients.length];
-  };
-
-  // Handle load more
   const handleLoadMore = () => {
     setVisibleCount((prev) => prev + ITEMS_PER_PAGE);
   };
 
-  const visibleCards = infoCards.slice(0, visibleCount);
-  const hasMore = visibleCount < infoCards.length;
+  const visibleNews = news.slice(0, visibleCount);
+  const hasMore = visibleCount < news.length;
+
+  // Featured news and regular news
+  const featuredNews = news.filter(n => n.featured);
+  const regularNews = news.filter(n => !n.featured);
 
   return (
     <SiteLayout showNavigation={false}>
@@ -133,7 +102,7 @@ export default function NoticiasPage() {
             <ChevronRight className="h-4 w-4 mx-2" />
             <span className="text-white font-medium">Noticias</span>
           </nav>
-          
+
           {/* Title */}
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-2 text-[#fcd34d]">Noticias</h1>
@@ -148,66 +117,112 @@ export default function NoticiasPage() {
       <div className="bg-gradient-to-br from-green-600 to-green-800 py-12 text-white relative overflow-hidden before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/5 before:to-transparent before:pointer-events-none">
         <div className="container mx-auto px-4 relative z-10">
           {loading ? (
-            // Skeleton Loading
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[...Array(6)].map((_, index) => (
+              {[...Array(9)].map((_, index) => (
                 <CardSkeleton key={index} />
               ))}
             </div>
-          ) : infoCards.length > 0 ? (
+          ) : news.length > 0 ? (
             <>
-              {/* News Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {visibleCards.map((card, index) => {
-                  const IconComponent = getIconComponent(card.icon);
-                  const gradientClass = getGradientClass(index);
+              {/* Featured News Section */}
+              {featuredNews.length > 0 && visibleNews.some(n => n.featured) && (
+                <div className="mb-12">
+                  <div className="flex items-center gap-3 mb-8">
+                    <Newspaper className="h-6 w-6 text-[#fbbf24]" />
+                    <h2 className="text-2xl font-bold text-[#fbbf24]">Destacadas</h2>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {visibleNews.filter(n => n.featured).map((item) => (
+                      <Card key={item.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white text-gray-800">
+                        {item.image && (
+                          <div className="relative h-56 overflow-hidden">
+                            <img
+                              src={item.image}
+                              alt={item.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <div className="absolute top-4 left-4">
+                              <Badge className="bg-yellow-500 text-white text-xs shadow-lg">
+                                Destacado
+                              </Badge>
+                            </div>
+                          </div>
+                        )}
+                        <CardContent className="p-6">
+                          <h3 className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-green-700 transition-colors">
+                            {item.title}
+                          </h3>
+                          <p className="text-gray-600 text-sm mb-4 line-clamp-3">
+                            {item.summary || item.content?.substring(0, 150)}
+                          </p>
+                          <div className="flex items-center justify-between text-xs text-gray-500">
+                            {item.author && (
+                              <span className="flex items-center gap-1">
+                                <User className="h-3 w-3" />
+                                {item.author}
+                              </span>
+                            )}
+                            {item.publishedAt && (
+                              <span className="flex items-center gap-1">
+                                <Calendar className="h-3 w-3" />
+                                {formatDate(item.publishedAt)}
+                              </span>
+                            )}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-                  return (
-                    <div
-                      key={card.id}
-                      className="group relative bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2"
-                    >
-                      {/* Image */}
-                      {card.image ? (
-                        <div className="relative h-48 overflow-hidden">
-                          <img
-                            src={card.image}
-                            alt={card.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                          <div className={`absolute inset-0 bg-gradient-to-t ${gradientClass} opacity-20`}></div>
-                        </div>
-                      ) : (
-                        <div className={`h-48 bg-gradient-to-br ${gradientClass} flex items-center justify-center`}>
-                          <IconComponent className="h-16 w-16 text-white/50" />
-                        </div>
-                      )}
-                      
-                      {/* Decorative top bar */}
-                      <div className={`h-2 bg-gradient-to-r ${gradientClass}`}></div>
-                      
-                      <div className="p-6">
-                        {/* Content */}
-                        <h3 className="text-xl font-bold mb-2 text-gray-800 group-hover:text-green-700 transition-colors line-clamp-2">
-                          {card.title}
-                        </h3>
-                        
-                        {/* Date Badge */}
-                        {card.createdAt && (
-                          <div className="mt-4 flex items-center">
-                            <Badge variant="outline" className="text-xs border-gray-300 text-gray-500">
-                              <Calendar className="h-3 w-3 mr-1" />
-                              {formatDate(card.createdAt)}
-                            </Badge>
+              {/* All News Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {visibleNews.map((item) => (
+                  <Card key={item.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white text-gray-800">
+                    {item.image && (
+                      <div className="relative h-40 overflow-hidden">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        {item.featured && (
+                          <div className="absolute top-3 left-3">
+                            <Badge className="bg-yellow-500 text-white text-xs">Destacado</Badge>
                           </div>
                         )}
                       </div>
-                      
-                      {/* Bottom decorative corner */}
-                      <div className={`absolute bottom-0 right-0 w-24 h-24 bg-gradient-to-tl ${gradientClass} opacity-10 rounded-tl-full`}></div>
-                    </div>
-                  );
-                })}
+                    )}
+                    <CardContent className="p-5">
+                      <div className="flex gap-2 mb-3">
+                        {item.featured && !item.image && (
+                          <Badge className="bg-yellow-500 text-white text-xs">Destacado</Badge>
+                        )}
+                      </div>
+                      <h3 className="text-lg font-bold mb-2 line-clamp-2 group-hover:text-green-700 transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                        {item.summary || item.content?.substring(0, 100)}
+                      </p>
+                      <div className="flex items-center justify-between text-xs text-gray-500">
+                        {item.author && (
+                          <span className="flex items-center gap-1">
+                            <User className="h-3 w-3" />
+                            {item.author}
+                          </span>
+                        )}
+                        {item.publishedAt && (
+                          <span className="flex items-center gap-1">
+                            <Calendar className="h-3 w-3" />
+                            {formatDate(item.publishedAt)}
+                          </span>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
 
               {/* Load More Button */}
@@ -226,16 +241,15 @@ export default function NoticiasPage() {
 
               {/* Showing count */}
               <div className="text-center mt-6 text-green-200 text-sm">
-                Mostrando {visibleCards.length} de {infoCards.length} noticias
+                Mostrando {visibleNews.length} de {news.length} noticias
               </div>
             </>
           ) : (
-            // Empty state
             <div className="text-center py-16 bg-white/10 rounded-2xl">
-              <Trophy className="h-20 w-20 text-green-200 mx-auto mb-6" />
-              <h3 className="text-2xl font-semibold mb-3">No hay noticias disponibles</h3>
+              <Newspaper className="h-20 w-20 text-green-200 mx-auto mb-6" />
+              <h3 className="text-2xl font-semibold mb-3">No hay noticias publicadas</h3>
               <p className="text-green-200 max-w-md mx-auto">
-                Pronto publicaremos nuevas noticias e información importante sobre la liga.
+                Pronto publicaremos nuevas novedades e información importante sobre la liga.
               </p>
             </div>
           )}
