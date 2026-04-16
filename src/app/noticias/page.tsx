@@ -138,6 +138,9 @@ export default function NoticiasPage() {
                           <h3 className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-green-700 transition-colors">
                             {item.title}
                           </h3>
+                          <p className="text-gray-600 text-sm mb-3 line-clamp-3">
+                            {item.content || item.summary}
+                          </p>
                         </CardContent>
                         {item.image && (
                           <div className="relative h-56 overflow-hidden">
@@ -162,6 +165,9 @@ export default function NoticiasPage() {
                       <h3 className="text-lg font-bold mb-2 line-clamp-2 group-hover:text-green-700 transition-colors">
                         {item.title}
                       </h3>
+                      <p className="text-gray-600 text-sm mb-2 line-clamp-3">
+                        {item.content || item.summary}
+                      </p>
                     </CardContent>
                     {item.image && (
                       <div className="relative h-40 overflow-hidden">

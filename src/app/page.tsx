@@ -549,6 +549,9 @@ export default function HomePage() {
                       <Card key={item.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white text-gray-800 py-0 gap-0">
                         <CardContent className="p-5">
                           <h3 className="text-lg font-bold mb-2 line-clamp-2">{item.title}</h3>
+                          <p className="text-gray-600 text-sm mb-2 line-clamp-3">
+                            {item.content || item.summary}
+                          </p>
                         </CardContent>
                         {item.image && (
                           <div className="relative h-40 overflow-hidden">
