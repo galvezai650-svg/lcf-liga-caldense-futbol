@@ -548,25 +548,7 @@ export default function HomePage() {
                     {news.slice(0, 3).map((item) => (
                       <Card key={item.id} className="group overflow-hidden hover:shadow-xl transition-all duration-300 bg-white text-gray-800 py-0 gap-0">
                         <CardContent className="p-5">
-                          <div className="flex gap-2 mb-3">
-                            {item.featured && (
-                              <Badge className="bg-yellow-500 text-white text-xs">Destacado</Badge>
-                            )}
-                          </div>
                           <h3 className="text-lg font-bold mb-2 line-clamp-2">{item.title}</h3>
-                          <p className="text-gray-600 text-sm mb-3 line-clamp-2">
-                            {item.summary || item.content?.substring(0, 100)}
-                          </p>
-                          {item.author && (
-                            <p className="text-xs text-gray-500">Por: {item.author}</p>
-                          )}
-                          {item.publishedAt && (
-                            <p className="text-xs text-gray-400 mt-1">
-                              {new Date(item.publishedAt).toLocaleDateString('es-CO', { 
-                                year: 'numeric', month: 'long', day: 'numeric' 
-                              })}
-                            </p>
-                          )}
                         </CardContent>
                         {item.image && (
                           <div className="relative h-40 overflow-hidden">
