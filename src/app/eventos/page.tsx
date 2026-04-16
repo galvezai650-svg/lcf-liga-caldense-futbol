@@ -210,18 +210,6 @@ export default function EventosPage() {
                   <div className={`h-2 bg-gradient-to-r ${gradientClass}`}></div>
                   
                   <CardContent className="p-6 flex-grow">
-                    {/* Badge and icon row */}
-                    <div className="flex items-center justify-between mb-4">
-                      {event.eventType && (
-                        <Badge className={`${badgeColor} text-white border-0 shadow-sm`}>
-                          {event.eventType}
-                        </Badge>
-                      )}
-                      <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${gradientClass} flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                        <Calendar className="h-5 w-5 text-white" />
-                      </div>
-                    </div>
-                    
                     {/* Content */}
                     <h3 className="text-xl font-bold mb-3 text-gray-800 group-hover:text-green-700 transition-colors">
                       {event.title}
